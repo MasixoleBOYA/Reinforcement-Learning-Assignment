@@ -1,0 +1,41 @@
+# Virtual Environment
+venv_assignment/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Environment Variables
+.env
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large Model Files (keep training results but exclude huge model files)
+results/models/*/tensorboard/events.out.tfevents.*
+
+# Temporary Files
+*.tmp
+*.log
+*.aux
+*.out
+*.toc
+
+# LaTeX Compilation
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.bbl
+docs/*.blg
