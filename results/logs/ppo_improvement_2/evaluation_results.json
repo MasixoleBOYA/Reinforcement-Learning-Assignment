@@ -1,0 +1,21 @@
+{
+  "mean_reward": 2.3399999999999994,
+  "std_reward": 1.1672189169131897,
+  "mean_survival_time": 175.91,
+  "std_survival_time": 47.0695432312658,
+  "mean_achievements": 3.25,
+  "std_achievements": 1.1694015563526499,
+  "geometric_mean_achievement_rate": 17.865245761317045,
+  "achievement_rates": {
+    "collect_sapling": 132.37,
+    "place_plant": 127.69,
+    "collect_wood": 73.43,
+    "wake_up": 81.52,
+    "eat_cow": 6.99,
+    "place_table": 7.46,
+    "defeat_zombie": 2.88,
+    "collect_drink": 8.08,
+    "make_wood_pickaxe": 1.51
+  },
+  "total_unique_achievements": 9
+}

@@ -1,0 +1,50 @@
+# CEM Configuration
+
+baseline:
+  algorithm: CEM
+  total_timesteps: 100000
+  population_size: 30
+  elite_fraction: 0.2
+  noise_std: 0.5
+  learning_rate: 0.5
+  n_episodes_per_eval: 1
+  use_preprocessing: false
+  use_reward_shaping: false
+
+improvement_1:
+  algorithm: CEM
+  total_timesteps: 100000
+  agent_type: improved
+  population_size: 40
+  diversity_threshold: 0.15
+  adaptive_population: true
+  reward_shaping: true
+  shaping_scale: 0.1
+  elite_fraction: 0.15
+  noise_std: 0.08
+  learning_rate: 0.6
+  n_episodes_per_eval: 2
+  use_preprocessing: true
+  preprocessing_type: grayscale_stack
+  frame_stack: 4
+  use_reward_shaping: false
+
+improvement_2:
+  algorithm: CEM
+  total_timesteps: 100000
+  agent_type: improved
+  population_size: 50
+  diversity_threshold: 0.1
+  adaptive_population: true
+  reward_shaping: true
+  shaping_scale: 0.15
+  fitness_smoothing: 0.85
+  elite_fraction: 0.1
+  noise_std: 0.05
+  learning_rate: 0.7
+  n_episodes_per_eval: 3
+  use_preprocessing: true
+  preprocessing_type: grayscale_stack
+  frame_stack: 4
+  use_reward_shaping: true
+  achievement_bonus: 10.0

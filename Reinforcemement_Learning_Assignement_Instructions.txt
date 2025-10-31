@@ -1,0 +1,218 @@
+REINFORCEMENT LEARNING ASSIGNMENT - COMS4061A/COMS7071A
+University of the Witwatersrand, Johannesburg
+Due Date: 22 October 2025, 23:59
+
+Instructors:
+- Sergio Frasco (2427724@students.wits.ac.za)
+- Muhammad Goolam (2454262@students.wits.ac.za)
+- Rayhaan Hanslod (2430979@students.wits.ac.za)
+
+================================================================================
+1. INTRODUCTION
+================================================================================
+
+Task: Implement an agent that can survive and thrive in the Crafter environment.
+
+The agent must:
+- Balance multiple objectives: resource gathering, crafting, exploration, survival
+- Learn hierarchical behaviours and long-term planning
+- Develop adaptive strategies in procedurally generated worlds
+- Handle sparse rewards effectively
+- Manage hunger and health while unlocking achievements
+- Prioritize objectives based on current state
+- Navigate trade-offs between immediate survival and long-term progression
+
+================================================================================
+2. ENVIRONMENT - CRAFTER
+================================================================================
+
+Description:
+- Procedurally generated 2D survival game
+- Benchmark for reinforcement learning research
+- Diverse tasks: resource gathering, tool crafting, creature combat, achievement hunting
+- Survival mechanics: hunger and health management
+- Both dense survival rewards and sparse achievement rewards
+
+Resources:
+- GitHub: https://github.com/danijar/crafter
+- Research Paper: https://arxiv.org/pdf/2109.06780
+- Skeleton Code: https://github.com/rayrsys/Reinforcement-Learning-Project-2026-Crafter.git
+
+Key Environment Details:
+- Observation Space: 64x64 RGB images
+- Action Space: 17 discrete actions
+- Reward Structure: 22 achievements available
+- Compatible with Gymnasium interface (REQUIRED)
+
+================================================================================
+3. REQUIREMENTS
+================================================================================
+
+Group Work:
+- Maximum 4 people per group
+- All group members' names and student numbers must be on report
+
+Required Tasks:
+
+3.1 IMPLEMENT TWO ALGORITHMS:
+   a) One algorithm FROM the course
+   b) One algorithm NOT covered in the course
+   - If unsure whether algorithm was covered, ask tutors
+   - Both algorithms serve as base agents for improvement
+
+3.2 EXPLAIN THE NON-COURSE ALGORITHM:
+   - Provide detailed explanation in report
+   - Demonstrate understanding of how it works
+
+3.3 ITERATIVE IMPROVEMENT PROCESS (CORE REQUIREMENT):
+   
+   For BOTH algorithms, perform the following iterative process:
+   
+   Minimum Pipeline:
+   → Implement base agent
+   → Evaluate agent (Eval 1)
+   → Make improvement (Improvement 1)
+   → Evaluate agent (Eval 2)
+   → Make improvement (Improvement 2)
+   → Evaluate agent (Eval 3)
+
+   Requirements for Each Iteration:
+   a) Present results and analysis of agent's performance
+   b) Use analysis to motivate design changes for next iteration
+   c) Improvements CANNOT be trivial
+   d) Must change: learning algorithm, policy model, or MDP preprocessing
+      - Examples: image preprocessing, feature extraction, observation/action space modifications, reward function changes
+      - Hyperparameter changes alone are INSUFFICIENT
+   
+   Minimum Requirements:
+   - TWO improvements per algorithm (minimum)
+   - Additional improvements earn extra credit
+   - Both algorithms must go through full iterative process
+
+3.4 FINAL COMPARISON:
+   After all improvements complete:
+   - Compare final performance of both agents
+   - Analyze strengths and weaknesses
+   - Compare goal achievement
+   - Compare learning rates
+
+3.5 CITATIONS AND MODIFICATIONS:
+   If using existing research or code:
+   - MUST cite sources
+   - MUST make modifications (e.g., reward shaping, input augmentation, sub-task curricula)
+   - Describe modifications in report
+
+Important Note:
+- Focus is on APPROACH, not just performance
+- Agent evaluations must be complete
+- Provide evidence for design decisions
+- Present results in suitable formats (graphs, not tables for episode returns)
+
+================================================================================
+4. PARTICULARS AND RESTRICTIONS
+================================================================================
+
+4.1 LIBRARIES:
+   - Allowed to use libraries like Stable Baselines3
+   - YAML file with correct package versions provided - USE THESE VERSIONS
+
+4.2 ENVIRONMENT SETUP:
+   - MUST use Gymnasium environment interface
+   - Use standard Crafter with partial observability
+   - Environment call: gym.make("CrafterPartial-v1")
+
+4.3 REWARD STRUCTURE:
+   a) Survival Reward: +1 per timestep survived
+   b) Achievement Rewards: One-time rewards for 22 achievements
+      - Examples: collecting wood, crafting tools, defeating enemies
+   c) Standard Crafter provides these automatically
+   d) Agents should balance immediate survival with achievement progression
+   
+   Reward Modifications:
+   - Allowed to alter rewards (e.g., reward shaping)
+   - For ALL evaluations, MUST include:
+     * Performance on standard rewards
+     * Achievement unlock rates
+
+4.4 WRAPPER INFORMATION:
+   - Provided wrapper creates Gymnasium environment
+   - Converts between Gym API versions for Stable Baselines compatibility
+   - Well-commented with change permissions
+   - Wrapper is minimal - handles API compatibility only
+   
+   Custom Implementations Required:
+   - Observation preprocessing (e.g., feature extraction from images)
+   - Action space modifications
+   - Note: Default observation = 64x64 RGB images
+   - May need to adapt observations/actions for 3rd party library compatibility
+
+4.5 VISUALIZATION AND LOGGING:
+   - Crafter has built-in visualization tools
+   - Built-in logging capabilities
+   - Use these to analyze agent behavior and track achievement progress
+
+================================================================================
+5. EVALUATION
+================================================================================
+
+Marking Criteria:
+- PRIMARY FOCUS: Process of making design decisions based on prior results
+- NOT primarily on agent performance level
+- Source code must be submitted
+- Results must be reproducible
+
+Required Metrics (from Crafter):
+1. Achievement unlock rate: Percentage of times each achievement unlocked across episodes
+2. Geometric mean of achievement unlock rates: Overall score combining all achievements
+3. Survival time: Average timesteps survived per episode
+4. Cumulative reward: Total reward accumulated per episode
+
+IMPORTANT: Include results using these standard metrics throughout investigation
+
+================================================================================
+6. SUBMISSION
+================================================================================
+
+Required Submissions:
+
+6.1 REPORT:
+   - Detail all content specified in Requirements section
+   - Only ONE group member submits
+   - ALL group members' names and student numbers at top
+   - Include GitHub repository link
+   - Include hyperparameters used for training
+
+6.2 SOURCE CODE:
+   - Will be marked on quality
+   - Must include:
+     * Comments
+     * README file with directory structure explanation
+     * Run scripts
+     * Code versioning
+   - Provide GitHub repository link in report
+
+================================================================================
+SUMMARY CHECKLIST
+================================================================================
+
+□ Implement algorithm from course
+□ Implement algorithm not from course
+□ Explain non-course algorithm in report
+□ Perform iterative improvement on Algorithm 1 (minimum 2 improvements)
+□ Perform iterative improvement on Algorithm 2 (minimum 2 improvements)
+□ Evaluate after each improvement using standard metrics
+□ Compare final performance of both algorithms
+□ Cite any external research/code used
+□ Modify any external code used
+□ Use Gymnasium interface with CrafterPartial-v1
+□ Include achievement unlock rates in all evaluations
+□ Present results in appropriate formats (graphs, not tables)
+□ Submit report with all group member details
+□ Submit well-documented source code with README
+□ Include GitHub repository link in report
+□ Include training hyperparameters in report
+□ Ensure reproducible results
+
+================================================================================
+END OF INSTRUCTIONS
+================================================================================

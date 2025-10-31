@@ -1,0 +1,14 @@
+{
+  "mean_reward": -0.8600000000000004,
+  "std_reward": 0.19595917942265423,
+  "mean_survival_time": 174.52,
+  "std_survival_time": 58.24576894504871,
+  "mean_achievements": 0.04,
+  "std_achievements": 0.19595917942265423,
+  "geometric_mean_achievement_rate": 0.45607017033346964,
+  "achievement_rates": {
+    "collect_wood": 2.6,
+    "collect_sapling": 0.08
+  },
+  "total_unique_achievements": 2
+}
